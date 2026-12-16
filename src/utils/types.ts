@@ -17,6 +17,7 @@ export interface Student {
   address: string;
   state: string;
   city: string;
+  picture: string;
 }
 
 export interface Book {

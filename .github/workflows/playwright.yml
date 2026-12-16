@@ -4,13 +4,15 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+permissions:
+  contents: read
 jobs:
   test:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
           node-version: lts/*
           cache: npm
@@ -24,12 +26,25 @@ jobs:
         run: npm run typecheck
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
+      # Allure trend charts need the history of earlier runs.
+      - name: Restore Allure history
+        uses: actions/cache/restore@v5
+        with:
+          path: reports/allure-history.jsonl
+          key: allure-history-${{ github.run_id }}
+          restore-keys: allure-history-
       - name: Run Playwright tests
         run: npx playwright test
       - name: Generate Allure report
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && hashFiles('reports/allure-results/**') != '' }}
         run: npx allure generate reports/allure-results
-      - uses: actions/upload-artifact@v4
+      - name: Save Allure history
+        if: ${{ !cancelled() }}
+        uses: actions/cache/save@v5
+        with:
+          path: reports/allure-history.jsonl
+          key: allure-history-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-artifact@v6
         if: ${{ !cancelled() }}
         with:
           name: playwright-report

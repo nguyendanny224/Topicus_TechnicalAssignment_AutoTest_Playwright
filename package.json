@@ -8,7 +8,7 @@
     "test:api": "playwright test --project=api",
     "test:visual": "playwright test tests/visual",
     "test:smoke": "playwright test tests/smoke",
-    "report": "allure generate reports/allure-results --clean && allure open reports/allure-report",
+    "report": "node scripts/report.mjs && allure open reports/allure-report",
     "typecheck": "tsc",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
@@ -40,6 +40,6 @@
     "typescript-eslint": "^8.76.0"
   },
   "engines": {
-    "node": ">=20.12"
+    "node": "^20.19.0 || ^22.13.0 || >=24"
   }
 }

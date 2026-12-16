@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import users from '../../src/data/users.json';
+import users from '../../src/data/json/users.json';
 import { generateToken, getBook, getBooks } from '../../src/helpers/apiHelper';
 
 test('lists books', async ({ request }) => {

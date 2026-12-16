@@ -1,7 +1,7 @@
-import testData from '../../src/data/testData.json';
+import testData from '../../src/data/json/testData.json';
 import { expect, test } from '../../src/fixtures/test-fixtures';
 
-test('practice form loads with header and footer', async ({ practiceFormPage }) => {
+test('TC: Practice form loads with header and footer', async ({ practiceFormPage }) => {
   await practiceFormPage.open();
 
   await expect(practiceFormPage.form).toBeVisible();
@@ -9,7 +9,7 @@ test('practice form loads with header and footer', async ({ practiceFormPage }) 
   await expect(practiceFormPage.footer.copyright).toContainText('TOOLSQA.COM');
 });
 
-test('book store search filters the list', async ({ booksPage }) => {
+test('TC: Book store search filters the list', async ({ booksPage }) => {
   await booksPage.open();
   await booksPage.search(testData.bookSearch.expectedTitle);
 

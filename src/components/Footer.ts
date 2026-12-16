@@ -4,6 +4,6 @@ export class Footer {
   readonly copyright: Locator;
 
   constructor(page: Page) {
-    this.copyright = page.locator('footer');
+    this.copyright = page.getByRole('contentinfo');
   }
 }

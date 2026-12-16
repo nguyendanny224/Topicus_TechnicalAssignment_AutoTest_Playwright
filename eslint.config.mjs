@@ -4,7 +4,7 @@ import playwright from 'eslint-plugin-playwright';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['node_modules', 'reports', 'test-results'] },
+  { ignores: ['node_modules', 'reports', 'test-results', 'playwright-report', 'blob-report', 'playwright/.cache'] },
   eslint.configs.recommended,
   ...tseslint.configs.recommended,
   {

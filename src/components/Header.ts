@@ -4,6 +4,6 @@ export class Header {
   readonly logo: Locator;
 
   constructor(page: Page) {
-    this.logo = page.locator('header a');
+    this.logo = page.getByRole('banner').getByRole('link');
   }
 }

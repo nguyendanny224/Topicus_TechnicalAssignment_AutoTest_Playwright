@@ -14,7 +14,8 @@
     "hobbies": ["Reading", "Music"],
     "address": "1 Test Street",
     "state": "NCR",
-    "city": "Delhi"
+    "city": "Delhi",
+    "picture": "src/data/images/cat.jpg"
   },
   "bookSearch": {
     "expectedTitle": "Speaking JavaScript"

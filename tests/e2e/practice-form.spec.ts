@@ -1,18 +1,19 @@
+import path from 'node:path';
 import { expect, test } from '../../src/fixtures/test-fixtures';
 import { getStudent } from '../../src/helpers/dataHelper';
-import { createImageFile } from '../../src/helpers/fileHelper';
 
 test.describe('Practice form', () => {
   test.beforeEach(async ({ practiceFormPage }) => {
     await practiceFormPage.open();
   });
 
-  test('submits a complete registration', async ({ practiceFormPage }, testInfo) => {
+  test('TC: Happy Flow', async ({ practiceFormPage }) => {
     const student = getStudent();
+    const { day, month, year } = student.birthDate;
     const { confirmation } = practiceFormPage;
 
     await practiceFormPage.fillForm(student);
-    await practiceFormPage.uploadPicture(createImageFile(testInfo.outputPath('avatar.png')));
+    await practiceFormPage.uploadPicture(student.picture);
     await practiceFormPage.submit();
 
     await expect(confirmation.title).toHaveText('Thanks for submitting the form');
@@ -20,17 +21,23 @@ test.describe('Practice form', () => {
     await expect(confirmation.valueOf('Student Email')).toHaveText(student.email);
     await expect(confirmation.valueOf('Gender')).toHaveText(student.gender);
     await expect(confirmation.valueOf('Mobile')).toHaveText(student.mobile);
-    await expect(confirmation.valueOf('Date of Birth')).toHaveText('15 May,1995');
+    await expect(confirmation.valueOf('Date of Birth')).toHaveText(`${day.padStart(2, '0')} ${month},${year}`);
     await expect(confirmation.valueOf('Subjects')).toHaveText(student.subjects.join(', '));
     await expect(confirmation.valueOf('Hobbies')).toHaveText(student.hobbies.join(', '));
-    await expect(confirmation.valueOf('Picture')).toHaveText('avatar.png');
+    await expect(confirmation.valueOf('Picture')).toHaveText(path.basename(student.picture));
+    await expect(confirmation.valueOf('Address')).toHaveText(student.address);
     await expect(confirmation.valueOf('State and City')).toHaveText(`${student.state} ${student.city}`);
   });
 
-  test('does not submit an empty form', async ({ practiceFormPage }) => {
+  test('TC: Unhappy Flow', async ({ practiceFormPage }) => {
+    const student = getStudent();
+
+    await practiceFormPage.fillForm({ ...student, mobile: '' });
+    await practiceFormPage.uploadPicture(student.picture);
     await practiceFormPage.submit();
 
-    await expect(practiceFormPage.firstName).toHaveJSProperty('validity.valid', false);
+    await expect(practiceFormPage.mobile).toHaveJSProperty('validity.valueMissing', true);
+    await expect(practiceFormPage.mobile).toHaveCSS('border-color', 'rgb(220, 53, 69)');
     await expect(practiceFormPage.confirmation.root).toBeHidden();
   });
 });
