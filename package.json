@@ -1,0 +1,45 @@
+{
+  "name": "topicus_technicalassignment_autotest_playwright",
+  "version": "1.0.0",
+  "description": "This is automation test framework using Playwright and TypeScript in technical assignment test of Topicus company",
+  "scripts": {
+    "test": "playwright test",
+    "test:e2e": "playwright test tests/e2e",
+    "test:api": "playwright test --project=api",
+    "test:visual": "playwright test tests/visual",
+    "test:smoke": "playwright test tests/smoke",
+    "report": "node scripts/report.mjs && allure open reports/allure-report",
+    "typecheck": "tsc",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nguyendanny224/Topicus_TechnicalAssignment_AutoTest_Playwright.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/nguyendanny224/Topicus_TechnicalAssignment_AutoTest_Playwright/issues"
+  },
+  "homepage": "https://github.com/nguyendanny224/Topicus_TechnicalAssignment_AutoTest_Playwright#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "allure": "^3.22.1",
+    "allure-playwright": "^3.16.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  }
+}

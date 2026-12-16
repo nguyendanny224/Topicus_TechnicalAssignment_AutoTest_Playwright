@@ -1,0 +1,6 @@
+{
+  "invalidUser": {
+    "userName": "no_such_user_qa",
+    "password": "Wrong!Passw0rd"
+  }
+}

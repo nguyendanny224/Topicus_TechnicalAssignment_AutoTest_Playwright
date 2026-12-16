@@ -1,0 +1,23 @@
+{
+  "student": {
+    "firstName": "Alex",
+    "lastName": "Tester",
+    "email": "alex.tester@example.com",
+    "gender": "Female",
+    "mobile": "0123456789",
+    "birthDate": {
+      "day": "15",
+      "month": "May",
+      "year": "1995"
+    },
+    "subjects": ["Maths", "Computer Science"],
+    "hobbies": ["Reading", "Music"],
+    "address": "1 Test Street",
+    "state": "NCR",
+    "city": "Delhi",
+    "picture": "src/data/images/cat.jpg"
+  },
+  "bookSearch": {
+    "expectedTitle": "Speaking JavaScript"
+  }
+}
